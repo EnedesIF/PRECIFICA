@@ -848,54 +848,119 @@ const DEMOS={
     label:'Produto Físico — Turbante de Cabelo',
     dados:{
       nomeSimulacao:'Demo — Turbante de Cabelo (Produto Físico)',
+      /* 01 Empreendedor */
       nomeEmpreendedor:'Ana Costa',nomeEmpresa:'Turbantes da Ana',
-      emailEmpreendedor:'ana@exemplo.com',telefoneEmpreendedor:'(61) 99111-2222',
+      emailEmpreendedor:'ana@turbantesdaana.com.br',telefoneEmpreendedor:'(61) 99111-2222',
+      cpfEmpreendedor:'321.654.987-00',cnpjEmpreendedor:'',
+      /* 02 Natureza */
       tipoOferta:'produto',
       nomeProduto:'Turbante de Cabelo Premium',unidade:'unidade',
+      /* 03 Produção */
       qtdProduzir:20,vendasMensais:15,capacidadeMensal:25,
-      valorHora:30,horasProd:2,
-      lucroDesejado:0,margemAtual:40,aliquotaAtual:6,
+      horasProd:2,
+      /* 04 Mão de obra */
+      salarioMinimo:1621,valorHora:30,
+      /* 05 Materiais/custos já vêm nas listas */
+      /* 06 Tributação */
+      regime:'4',aliquotaAtual:4,aliquotaCustom:'',
+      /* 07 Precificação */
+      margemAtual:40,lucroDesejado:0,
+      /* 08 Mercado */
       precoMercado:68,
+      /* 09 Meta de renda */
       metaRenda:3000,
-      materiais:[{nome:'Tecido malha (1,5m)',valor:12},{nome:'Forro interno',valor:4},{nome:'Elástico 50cm',valor:1.5},{nome:'Embalagem kraft',valor:2.5}],
-      variaveis:[{nome:'Frete (Correios)',valor:9},{nome:'Taxa Shopee/Instagram',valor:4.5}],
-      fixos:[{nome:'Aluguel ateliê (rateio)',valor:300},{nome:'Energia + internet',valor:120},{nome:'Contador MEI',valor:60}]
+      /* Listas */
+      materiais:[
+        {nome:'Tecido malha (1,5m)',valor:12},
+        {nome:'Forro interno',valor:4},
+        {nome:'Elástico 50cm',valor:1.5},
+        {nome:'Embalagem kraft',valor:2.5}
+      ],
+      variaveis:[
+        {nome:'Frete (Correios)',valor:9},
+        {nome:'Taxa Shopee / Instagram',valor:4.5}
+      ],
+      fixos:[
+        {nome:'Aluguel ateliê (rateio)',valor:300},
+        {nome:'Energia + internet',valor:120},
+        {nome:'Contador MEI',valor:60}
+      ]
     }
   },
   servico:{
-    label:'Serviço — Consultoria em Eventos',
+    label:'Serviço Avulso — Consultoria em Eventos',
     dados:{
-      nomeSimulacao:'Demo — Consultoria em Eventos (Serviço)',
+      nomeSimulacao:'Demo — Consultoria em Eventos (Serviço Avulso)',
+      /* 01 Empreendedor */
       nomeEmpreendedor:'Roberto Alves',nomeEmpresa:'RA Eventos & Cultura',
-      emailEmpreendedor:'roberto@exemplo.com',telefoneEmpreendedor:'(61) 98222-3333',
+      emailEmpreendedor:'roberto@raeventos.com.br',telefoneEmpreendedor:'(61) 98222-3333',
+      cpfEmpreendedor:'456.789.123-00',cnpjEmpreendedor:'12.345.678/0001-90',
+      /* 02 Natureza */
       tipoOferta:'servico',servicoSubtipo:'avulso',
       nomeProduto:'Consultoria de Eventos Corporativos',unidade:'atendimento',
+      /* 03 Capacidade */
       horasDisponiveis:120,taxaOcupacao:60,horasAtendimento:8,vendasMensaisServ:9,
-      valorHora:85,
-      lucroDesejado:0,margemAtual:35,aliquotaAtual:6,
+      /* 04 Mão de obra */
+      salarioMinimo:1621,valorHora:85,
+      /* 06 Tributação */
+      regime:'6',aliquotaAtual:6,aliquotaCustom:'',
+      /* 07 Precificação */
+      margemAtual:35,lucroDesejado:0,
+      /* 08 Mercado */
       precoMercado:750,
+      /* 09 Meta */
       metaRenda:5000,
-      materiais:[{nome:'Materiais gráficos (por evento)',valor:50},{nome:'Deslocamento (combustível)',valor:30}],
-      variaveis:[{nome:'Taxa bancária',valor:12}],
-      fixos:[{nome:'Home office (internet+energia)',valor:200},{nome:'Software gestão',valor:89},{nome:'Contador',valor:150}]
+      /* Listas */
+      materiais:[
+        {nome:'Materiais gráficos (por evento)',valor:50},
+        {nome:'Deslocamento (combustível)',valor:30}
+      ],
+      variaveis:[
+        {nome:'Taxa bancária / maquininha',valor:12}
+      ],
+      fixos:[
+        {nome:'Home office (internet + energia)',valor:200},
+        {nome:'Software de gestão',valor:89},
+        {nome:'Contador',valor:150}
+      ]
     }
   },
   digital:{
     label:'Digital — Licença de Software de Gestão',
     dados:{
       nomeSimulacao:'Demo — Software de Gestão (Digital / Licença)',
+      /* 01 Empreendedor */
       nomeEmpreendedor:'Carla Duarte',nomeEmpresa:'GestorPro Software',
-      emailEmpreendedor:'carla@exemplo.com',telefoneEmpreendedor:'(61) 97333-4444',
+      emailEmpreendedor:'carla@gestorpro.com.br',telefoneEmpreendedor:'(61) 97333-4444',
+      cpfEmpreendedor:'789.012.345-00',cnpjEmpreendedor:'98.765.432/0001-10',
+      /* 02 Natureza */
       tipoOferta:'digital',digitalSubtipo:'licenca',
       nomeProduto:'GestorPro — Licença Anual',unidade:'licença',
+      /* 03 Licença */
       custoDev:18000,vendasMensaisDig:12,horizonteAmort:18,
-      valorHora:0,
-      lucroDesejado:0,margemAtual:60,aliquotaAtual:6,
+      /* 04 Mão de obra */
+      salarioMinimo:1621,valorHora:120,
+      /* 06 Tributação */
+      regime:'6',aliquotaAtual:6,aliquotaCustom:'',
+      /* 07 Precificação */
+      margemAtual:60,lucroDesejado:0,
+      /* 08 Mercado */
       precoMercado:420,
+      /* 09 Meta */
       metaRenda:8000,
+      /* Listas */
       materiais:[],
-      variaveis:[{nome:'Hospedagem (por cliente)',valor:15},{nome:'Gateway de pagamento 2%',valor:7},{nome:'Suporte por ticket',valor:20}],
-      fixos:[{nome:'Servidor principal (AWS)',valor:400},{nome:'Equipe de suporte (2h/dia)',valor:900},{nome:'Marketing digital',valor:600},{nome:'Contador + jurídico',valor:300}]
+      variaveis:[
+        {nome:'Hospedagem por cliente (AWS)',valor:15},
+        {nome:'Gateway de pagamento (2%)',valor:7},
+        {nome:'Suporte por ticket',valor:20}
+      ],
+      fixos:[
+        {nome:'Servidor principal (AWS)',valor:400},
+        {nome:'Equipe de suporte (2 h/dia)',valor:900},
+        {nome:'Marketing digital',valor:600},
+        {nome:'Contador + jurídico',valor:300}
+      ]
     }
   }
 };
@@ -916,38 +981,61 @@ function carregarDemo(tipo){
 }
 
 function aplicarDadosDemo(d){
-  // Campos básicos
-  ['nomeEmpreendedor','nomeEmpresa','emailEmpreendedor','telefoneEmpreendedor',
-   'nomeProduto','unidade','precoMercado','metaRenda',
-   'valorHora','horasProd','qtdProduzir','vendasMensais','capacidadeMensal',
-   'custoDev','vendasMensaisDig','horizonteAmort',
-   'horasDisponiveis','taxaOcupacao','horasAtendimento','vendasMensaisServ',
-   'lucroDesejado'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el&&d[id]!==undefined)el.value=d[id];
-  });
-  // Tipo
+  const sv=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!=='')el.value=v;};
+  // 01 Empreendedor
+  sv('nomeEmpreendedor',d.nomeEmpreendedor);
+  sv('nomeEmpresa',d.nomeEmpresa);
+  sv('emailEmpreendedor',d.emailEmpreendedor);
+  sv('telefoneEmpreendedor',d.telefoneEmpreendedor);
+  sv('cpfEmpreendedor',d.cpfEmpreendedor);
+  sv('cnpjEmpreendedor',d.cnpjEmpreendedor);
+  // 02 Natureza / tipo
   if(d.tipoOferta)selecionarTipo(d.tipoOferta);
   if(d.servicoSubtipo)selecionarServicoSub(d.servicoSubtipo);
   if(d.digitalSubtipo)selecionarDigitalSub(d.digitalSubtipo);
-  // Margem e imposto
-  if(d.margemAtual!==undefined)updateMargem(d.margemAtual);
-  if(d.aliquotaAtual!==undefined){
-    document.getElementById('impostoRange').value=d.aliquotaAtual;
-    updateImposto();
+  sv('nomeProduto',d.nomeProduto);
+  sv('unidade',d.unidade);
+  // 03 Produção / capacidade
+  sv('qtdProduzir',d.qtdProduzir);
+  sv('vendasMensais',d.vendasMensais);
+  sv('capacidadeMensal',d.capacidadeMensal);
+  sv('horasProd',d.horasProd);
+  sv('horasDisponiveis',d.horasDisponiveis);
+  sv('taxaOcupacao',d.taxaOcupacao);
+  sv('horasAtendimento',d.horasAtendimento);
+  sv('vendasMensaisServ',d.vendasMensaisServ);
+  sv('cicloDigital',d.cicloDigital);
+  sv('assinantes',d.assinantes);
+  sv('capacidadeAssinantes',d.capacidadeAssinantes);
+  sv('churn',d.churn);
+  sv('cac',d.cac);
+  sv('custoDev',d.custoDev);
+  sv('vendasMensaisDig',d.vendasMensaisDig);
+  sv('horizonteAmort',d.horizonteAmort);
+  // 04 Mão de obra
+  sv('salarioMinimo',d.salarioMinimo);
+  sv('valorHora',d.valorHora);
+  // 06 Tributação
+  if(d.regime){
+    const sel=document.getElementById('regime');
+    if(sel){sel.value=d.regime;updateImposto();}
   }
-  // Listas de custos
+  if(d.aliquotaCustom!==undefined)sv('aliquotaCustom',d.aliquotaCustom);
+  // 07 Precificação
+  if(d.margemAtual!==undefined)updateMargem(d.margemAtual);
+  sv('lucroDesejado',d.lucroDesejado);
+  // 08 Mercado
+  sv('precoMercado',d.precoMercado);
+  // 09 Meta de renda
+  sv('metaRenda',d.metaRenda);
+  // Listas de custos — limpar e repopular
   ['materiais','variaveis','fixos'].forEach(lista=>{
-    const arr=d[lista];
-    if(!arr||!arr.length)return;
-    // Limpar listas (remover itens existentes)
     listas[lista]=[];
     document.getElementById(listaIds[lista]).innerHTML='';
-    arr.forEach(item=>addItem(lista,item.nome,item.valor));
+    (d[lista]||[]).forEach(item=>addItem(lista,item.nome,item.valor));
   });
   atualizarTotalFixo();
   updateMinHora();
-  // Calcular automaticamente
   setTimeout(()=>{calcular(false);},200);
 }
 

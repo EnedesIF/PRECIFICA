@@ -292,6 +292,8 @@ body.wizard-on .wz-target.wz-current{opacity:1;filter:none;pointer-events:auto;b
         <div class="auth-field" style="grid-column:1/-1"><label>E-mail</label><input type="email" id="cadEmail" placeholder="maria@email.com" autocomplete="email"></div>
         <div class="auth-field"><label>Senha</label><input type="password" id="cadSenha" placeholder="mín. 6 caracteres" autocomplete="new-password"></div>
         <div class="auth-field"><label>Telefone (opcional)</label><input type="tel" id="cadTelefone" placeholder="(61) 99999-9999"></div>
+        <div class="auth-field"><label>CPF (opcional)</label><input type="text" id="cadCpf" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCpf(this)"></div>
+        <div class="auth-field"><label>CNPJ (opcional)</label><input type="text" id="cadCnpj" placeholder="00.000.000/0000-00" maxlength="18" oninput="mascaraCnpj(this)"></div>
       </div>
       <button class="auth-btn" onclick="fazerCadastro()">Criar conta →</button>
       <div id="msgCadastrar" class="auth-msg"></div>
@@ -358,6 +360,8 @@ body.wizard-on .wz-target.wz-current{opacity:1;filter:none;pointer-events:auto;b
         <div class="field"><label>Empresa / Negócio</label><div class="field-row"><input type="text" id="nomeEmpresa" placeholder="Ex: Doces da Maria"></div></div>
         <div class="field"><label>E-mail</label><div class="field-row"><input type="text" id="emailEmpreendedor" placeholder="maria@email.com"></div></div>
         <div class="field"><label>Telefone / WhatsApp</label><div class="field-row"><input type="text" id="telefoneEmpreendedor" placeholder="(61) 99999-9999"></div></div>
+        <div class="field"><label>CPF</label><div class="field-row"><input type="text" id="cpfEmpreendedor" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCpf(this)"></div></div>
+        <div class="field"><label>CNPJ</label><div class="field-row"><input type="text" id="cnpjEmpreendedor" placeholder="00.000.000/0000-00" maxlength="18" oninput="mascaraCnpj(this)"></div></div>
       </div>
     </div>
   </div>
@@ -781,11 +785,13 @@ async function fazerCadastro(){
   const email=document.getElementById('cadEmail').value.trim();
   const senha=document.getElementById('cadSenha').value;
   const tel=document.getElementById('cadTelefone').value.trim();
+  const cpf=document.getElementById('cadCpf').value.trim();
+  const cnpj=document.getElementById('cadCnpj').value.trim();
   if(!nome||!email||!senha){setAuthMsg('msgCadastrar','Nome, e-mail e senha são obrigatórios.','err');return;}
   if(senha.length<6){setAuthMsg('msgCadastrar','Senha deve ter ao menos 6 caracteres.','err');return;}
   setAuthMsg('msgCadastrar','Criando conta…','');
   try{
-    const r=await supaSignup(email,senha,{nome_completo:nome,empresa,telefone:tel});
+    const r=await supaSignup(email,senha,{nome_completo:nome,empresa,telefone:tel,cpf,cnpj});
     if(r.user&&r.session){salvarSessao(r.session);entrarNoSimulador('novo_cadastro');}
     else{setAuthMsg('msgCadastrar','Conta criada! Verifique seu e-mail para confirmar antes de entrar.','ok');}
   }catch(e){setAuthMsg('msgCadastrar',e.message,'err');}
@@ -820,6 +826,8 @@ function entrarNoSimulador(motivo){
     if(meta.empresa)document.getElementById('nomeEmpresa').value=meta.empresa;
     if(_authUser.email)document.getElementById('emailEmpreendedor').value=_authUser.email;
     if(meta.telefone)document.getElementById('telefoneEmpreendedor').value=meta.telefone;
+    if(meta.cpf)document.getElementById('cpfEmpreendedor').value=meta.cpf;
+    if(meta.cnpj)document.getElementById('cnpjEmpreendedor').value=meta.cnpj;
     // Carregar última simulação
     carregarUltimaSimulacao();
   }
@@ -1392,7 +1400,9 @@ function wzGo(i){
 function wizardStep(dir){wzDir=dir;if(wzCur===wzSteps.length-1&&dir>0){toggleWizard();jaCalculou=true;calcular();return;}wzGo(wzCur+dir);}
 
 /* SALVAR/CARREGAR */
-function coletarDados(){const g=id=>document.getElementById(id)?.value||'';return{ts:Date.now(),tipoOferta:g('tipoOferta'),digitalSubtipo:g('digitalSubtipo'),nomeEmpreendedor:g('nomeEmpreendedor'),nomeEmpresa:g('nomeEmpresa'),emailEmpreendedor:g('emailEmpreendedor'),telefoneEmpreendedor:g('telefoneEmpreendedor'),nomeProduto:g('nomeProduto'),unidade:g('unidade'),qtdProduzir:g('qtdProduzir'),vendasMensais:g('vendasMensais'),capacidadeMensal:g('capacidadeMensal'),horasProd:g('horasProd'),horasDisponiveis:g('horasDisponiveis'),taxaOcupacao:g('taxaOcupacao'),horasAtendimento:g('horasAtendimento'),vendasMensaisServ:g('vendasMensaisServ'),cicloDigital:g('cicloDigital'),assinantes:g('assinantes'),capacidadeAssinantes:g('capacidadeAssinantes'),churn:g('churn'),cac:g('cac'),custoDev:g('custoDev'),vendasMensaisDig:g('vendasMensaisDig'),horizonteAmort:g('horizonteAmort'),lucroDesejado:g('lucroDesejado'),salarioMinimo:g('salarioMinimo'),valorHora:g('valorHora'),precoMercado:g('precoMercado'),regime:g('regime'),aliquotaCustom:g('aliquotaCustom'),margem:margemAtual,custoFixoMensal:listas.fixos.reduce((s,i)=>s+(parseFloat(i.valor)||0),0),listas:JSON.parse(JSON.stringify(listas))};}
+function mascaraCpf(el){let v=el.value.replace(/\D/g,'').slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v;}
+function mascaraCnpj(el){let v=el.value.replace(/\D/g,'').slice(0,14);v=v.replace(/(\d{2})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1/$2').replace(/(\d{4})(\d{1,2})$/,'$1-$2');el.value=v;}
+function coletarDados(){const g=id=>document.getElementById(id)?.value||'';return{ts:Date.now(),tipoOferta:g('tipoOferta'),digitalSubtipo:g('digitalSubtipo'),nomeEmpreendedor:g('nomeEmpreendedor'),nomeEmpresa:g('nomeEmpresa'),emailEmpreendedor:g('emailEmpreendedor'),telefoneEmpreendedor:g('telefoneEmpreendedor'),cpfEmpreendedor:g('cpfEmpreendedor'),cnpjEmpreendedor:g('cnpjEmpreendedor'),nomeProduto:g('nomeProduto'),unidade:g('unidade'),qtdProduzir:g('qtdProduzir'),vendasMensais:g('vendasMensais'),capacidadeMensal:g('capacidadeMensal'),horasProd:g('horasProd'),horasDisponiveis:g('horasDisponiveis'),taxaOcupacao:g('taxaOcupacao'),horasAtendimento:g('horasAtendimento'),vendasMensaisServ:g('vendasMensaisServ'),cicloDigital:g('cicloDigital'),assinantes:g('assinantes'),capacidadeAssinantes:g('capacidadeAssinantes'),churn:g('churn'),cac:g('cac'),custoDev:g('custoDev'),vendasMensaisDig:g('vendasMensaisDig'),horizonteAmort:g('horizonteAmort'),lucroDesejado:g('lucroDesejado'),salarioMinimo:g('salarioMinimo'),valorHora:g('valorHora'),precoMercado:g('precoMercado'),regime:g('regime'),aliquotaCustom:g('aliquotaCustom'),margem:margemAtual,custoFixoMensal:listas.fixos.reduce((s,i)=>s+(parseFloat(i.valor)||0),0),listas:JSON.parse(JSON.stringify(listas))};}
 async function salvarSimulacao(){
   if(_demoMode){mostrarToast('💡 Faça login para salvar suas simulações.','warn');return;}
   const nome=prompt('Nome para esta simulação:',document.getElementById('nomeProduto').value||'Nova simulação');if(!nome)return;
@@ -1416,7 +1426,7 @@ async function abrirModal(){
 function fecharModal(){document.getElementById('modalOverlay').style.display='none';}
 function aplicarDados(d){
   const s=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||'';};
-  ['nomeEmpreendedor','nomeEmpresa','emailEmpreendedor','telefoneEmpreendedor','nomeProduto','unidade','qtdProduzir','vendasMensais','capacidadeMensal','horasProd','horasDisponiveis','taxaOcupacao','horasAtendimento','vendasMensaisServ','cicloDigital','assinantes','capacidadeAssinantes','churn','cac','custoDev','vendasMensaisDig','horizonteAmort','lucroDesejado','salarioMinimo','valorHora','precoMercado','aliquotaCustom'].forEach(id=>s(id,d[id]));
+  ['nomeEmpreendedor','nomeEmpresa','emailEmpreendedor','telefoneEmpreendedor','cpfEmpreendedor','cnpjEmpreendedor','nomeProduto','unidade','qtdProduzir','vendasMensais','capacidadeMensal','horasProd','horasDisponiveis','taxaOcupacao','horasAtendimento','vendasMensaisServ','cicloDigital','assinantes','capacidadeAssinantes','churn','cac','custoDev','vendasMensaisDig','horizonteAmort','lucroDesejado','salarioMinimo','valorHora','precoMercado','aliquotaCustom'].forEach(id=>s(id,d[id]));
   document.getElementById('digitalSubtipo').value=d.digitalSubtipo||'assinatura';
   selecionarDigitalSub(d.digitalSubtipo||'assinatura');
   selecionarTipo(d.tipoOferta||'produto');

@@ -974,69 +974,83 @@ function carregarDemo(tipo){
   document.getElementById('demoBar').style.display='block';
   document.getElementById('demoTipoLabel').textContent=demo.label;
   document.getElementById('userBadge').classList.remove('show');
-  // Inicializar o simulador antes de aplicar dados
-  setTimeout(()=>{
-    aplicarDadosDemo(demo.dados);
-  },100);
+  // Aguardar o mainApp renderizar antes de aplicar os dados
+  setTimeout(()=>{ aplicarDadosDemo(demo.dados); },80);
 }
 
 function aplicarDadosDemo(d){
-  const sv=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!=='')el.value=v;};
-  // 01 Empreendedor
-  sv('nomeEmpreendedor',d.nomeEmpreendedor);
-  sv('nomeEmpresa',d.nomeEmpresa);
-  sv('emailEmpreendedor',d.emailEmpreendedor);
-  sv('telefoneEmpreendedor',d.telefoneEmpreendedor);
-  sv('cpfEmpreendedor',d.cpfEmpreendedor);
-  sv('cnpjEmpreendedor',d.cnpjEmpreendedor);
-  // 02 Natureza / tipo
+  const sv=(id,v)=>{if(v===undefined||v===null||v==='')return;const el=document.getElementById(id);if(el)el.value=v;};
+
+  /* PASSO 1: selecionar tipo/subtipo primeiro para a DOM mostrar os campos certos */
   if(d.tipoOferta)selecionarTipo(d.tipoOferta);
   if(d.servicoSubtipo)selecionarServicoSub(d.servicoSubtipo);
   if(d.digitalSubtipo)selecionarDigitalSub(d.digitalSubtipo);
-  sv('nomeProduto',d.nomeProduto);
-  sv('unidade',d.unidade);
-  // 03 Produção / capacidade
-  sv('qtdProduzir',d.qtdProduzir);
-  sv('vendasMensais',d.vendasMensais);
-  sv('capacidadeMensal',d.capacidadeMensal);
-  sv('horasProd',d.horasProd);
-  sv('horasDisponiveis',d.horasDisponiveis);
-  sv('taxaOcupacao',d.taxaOcupacao);
-  sv('horasAtendimento',d.horasAtendimento);
-  sv('vendasMensaisServ',d.vendasMensaisServ);
-  sv('cicloDigital',d.cicloDigital);
-  sv('assinantes',d.assinantes);
-  sv('capacidadeAssinantes',d.capacidadeAssinantes);
-  sv('churn',d.churn);
-  sv('cac',d.cac);
-  sv('custoDev',d.custoDev);
-  sv('vendasMensaisDig',d.vendasMensaisDig);
-  sv('horizonteAmort',d.horizonteAmort);
-  // 04 Mão de obra
-  sv('salarioMinimo',d.salarioMinimo);
-  sv('valorHora',d.valorHora);
-  // 06 Tributação
-  if(d.regime){
-    const sel=document.getElementById('regime');
-    if(sel){sel.value=d.regime;updateImposto();}
-  }
-  if(d.aliquotaCustom!==undefined)sv('aliquotaCustom',d.aliquotaCustom);
-  // 07 Precificação
-  if(d.margemAtual!==undefined)updateMargem(d.margemAtual);
-  sv('lucroDesejado',d.lucroDesejado);
-  // 08 Mercado
-  sv('precoMercado',d.precoMercado);
-  // 09 Meta de renda
-  sv('metaRenda',d.metaRenda);
-  // Listas de custos — limpar e repopular
-  ['materiais','variaveis','fixos'].forEach(lista=>{
-    listas[lista]=[];
-    document.getElementById(listaIds[lista]).innerHTML='';
-    (d[lista]||[]).forEach(item=>addItem(lista,item.nome,item.valor));
-  });
-  atualizarTotalFixo();
-  updateMinHora();
-  setTimeout(()=>{calcular(false);},200);
+
+  /* PASSO 2: preencher todos os campos após a DOM atualizar */
+  setTimeout(()=>{
+    /* 01 Empreendedor */
+    sv('nomeEmpreendedor',d.nomeEmpreendedor);
+    sv('nomeEmpresa',d.nomeEmpresa);
+    sv('emailEmpreendedor',d.emailEmpreendedor);
+    sv('telefoneEmpreendedor',d.telefoneEmpreendedor);
+    sv('cpfEmpreendedor',d.cpfEmpreendedor);
+    sv('cnpjEmpreendedor',d.cnpjEmpreendedor);
+    /* 02 Produto */
+    sv('nomeProduto',d.nomeProduto);
+    sv('unidade',d.unidade);
+    /* 03 Produção (produto) */
+    sv('qtdProduzir',d.qtdProduzir);
+    sv('vendasMensais',d.vendasMensais);
+    sv('capacidadeMensal',d.capacidadeMensal);
+    sv('horasProd',d.horasProd);
+    /* 03 Capacidade (serviço avulso) */
+    sv('horasDisponiveis',d.horasDisponiveis);
+    sv('taxaOcupacao',d.taxaOcupacao);
+    sv('horasAtendimento',d.horasAtendimento);
+    sv('vendasMensaisServ',d.vendasMensaisServ);
+    /* 03 Capacidade (serviço recorrente) */
+    sv('servAssinantes',d.servAssinantes);
+    sv('servHorasPlano',d.servHorasPlano);
+    sv('servCapAssinantes',d.servCapAssinantes);
+    sv('churnServ',d.churnServ);
+    sv('cacServ',d.cacServ);
+    /* 03 Digital assinatura */
+    sv('cicloDigital',d.cicloDigital);
+    sv('assinantes',d.assinantes);
+    sv('capacidadeAssinantes',d.capacidadeAssinantes);
+    sv('churn',d.churn);
+    sv('cac',d.cac);
+    /* 03 Digital licença */
+    sv('custoDev',d.custoDev);
+    sv('vendasMensaisDig',d.vendasMensaisDig);
+    sv('horizonteAmort',d.horizonteAmort);
+    /* 04 Mão de obra */
+    sv('salarioMinimo',d.salarioMinimo);
+    sv('valorHora',d.valorHora);
+    updateMinHora();
+    /* 05/06/07 Listas de custos */
+    ['materiais','variaveis','fixos'].forEach(lista=>{
+      listas[lista]=[];
+      const el=document.getElementById(listaIds[lista]);
+      if(el)el.innerHTML='';
+      (d[lista]||[]).forEach(item=>addItem(lista,item.nome,item.valor));
+    });
+    atualizarTotalFixo();
+    /* 06 Tributação */
+    if(d.regime){const sel=document.getElementById('regime');if(sel)sel.value=d.regime;}
+    sv('aliquotaCustom',d.aliquotaCustom);
+    updateImposto();
+    /* 07 Precificação — margem */
+    if(d.margemAtual!==undefined)updateMargem(d.margemAtual);
+    sv('lucroDesejado',d.lucroDesejado||0);
+    /* 08 Mercado */
+    sv('precoMercado',d.precoMercado);
+    /* 09 Meta de renda */
+    sv('metaRenda',d.metaRenda);
+
+    /* PASSO 3: calcular depois de tudo preenchido */
+    setTimeout(()=>{calcular(false);if(typeof renderMeta==='function')renderMeta();},150);
+  },120);
 }
 
 /* ════════════════════════════════════════
@@ -1148,7 +1162,7 @@ function updateMinHora(){document.getElementById('minHoraTxt').textContent=fmt(m
 function aplicarMultiploHora(m){document.getElementById('valorHora').value=(minHora()*m).toFixed(2);autoCalc();}
 
 /* MARGEM/IMPOSTO */
-function updateMargem(v){margemAtual=parseInt(v);document.getElementById('margemDisplay').textContent=v+'%';const pct=((v-5)/55)*100;document.getElementById('sliderMargem').style.setProperty('--pct',pct+'%');const z=document.getElementById('zonaLabel');if(v<20){z.className='margem-zona zona-baixo';z.textContent='⚠ Abaixo do recomendado';}else if(v<=40){z.className='margem-zona zona-ok';z.textContent='✓ Faixa Recomendada';}else{z.className='margem-zona zona-alto';z.textContent='↑ Margem Premium';}}
+function updateMargem(v){margemAtual=parseInt(v);document.getElementById('margemDisplay').textContent=v+'%';const pct=((v-5)/55)*100;const sl=document.getElementById('sliderMargem');sl.value=v;sl.style.setProperty('--pct',pct+'%');const z=document.getElementById('zonaLabel');if(v<20){z.className='margem-zona zona-baixo';z.textContent='⚠ Abaixo do recomendado';}else if(v<=40){z.className='margem-zona zona-ok';z.textContent='✓ Faixa Recomendada';}else{z.className='margem-zona zona-alto';z.textContent='↑ Margem Premium';}}
 function setMargem(v,btn){document.getElementById('sliderMargem').value=v;document.querySelectorAll('#secMargem .faixa-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');updateMargem(v);autoCalc();}
 function updateImposto(){const val=document.getElementById('regime').value;document.getElementById('campoCustom').style.display=val==='custom'?'flex':'none';aliquotaAtual=val==='custom'?parseFloat(document.getElementById('aliquotaCustom').value)||0:parseFloat(val)||0;document.getElementById('aliquotaDisplay').value=aliquotaAtual.toFixed(2);autoCalc();}
 function autoCalc(){if(!jaCalculou)return;clearTimeout(autoTimer);autoTimer=setTimeout(calcular,450);}
